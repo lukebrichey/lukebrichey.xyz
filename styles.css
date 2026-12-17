@@ -13,9 +13,10 @@
 body {
   line-height: 1.6;
   font-size: 18px;
-  padding: 0 10px;
+  padding: 0 16px;
   margin: 60px auto;
   max-width: 700px;
+  overflow-wrap: break-word;
 }
 
 h2,
@@ -33,6 +34,14 @@ h3 {
   font-size: 16px;
   margin-top: 1.1em;
   margin-bottom: 0.4em;
+}
+
+ul {
+  padding-left: 1.4em;
+}
+
+li {
+  margin-bottom: 0.25em;
 }
 
 .subsections {
@@ -53,4 +62,128 @@ code,
   font-size: 85%;
   background-color: rgba(0, 0, 0, 0.04);
   border-radius: 3px;
+}
+
+.thumb-trigger,
+.thumb-toggle {
+  touch-action: manipulation;
+}
+
+span.thumb-trigger {
+  cursor: pointer;
+  text-decoration: underline dotted rgba(0, 0, 0, 0.28);
+  text-underline-offset: 3px;
+}
+
+span.thumb-trigger:hover,
+span.thumb-trigger:focus-visible {
+  text-decoration-color: rgba(0, 0, 0, 0.65);
+}
+
+#thumb-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  background: #fff;
+  padding: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+#thumb-preview.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#thumb-preview img {
+  display: block;
+  max-width: 120px;
+  max-height: 170px;
+  width: auto;
+  height: auto;
+  border-radius: 2px;
+}
+
+.thumb-toggle {
+  display: none;
+  appearance: none;
+  background: none;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 3px;
+  color: #666;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  padding: 3px 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.thumb-toggle[aria-expanded="true"] {
+  background: rgba(0, 0, 0, 0.06);
+  color: #111;
+}
+
+.inline-thumb {
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.inline-thumb img {
+  display: block;
+  max-width: 110px;
+  max-height: 155px;
+  width: auto;
+  height: auto;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#footer {
+  margin-top: 2.5em;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .thumb-toggle {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    margin: 28px auto;
+    padding: 0 18px;
+    font-size: 16px;
+  }
+
+  .title {
+    font-size: 1.75em;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  ul {
+    padding-left: 1.2em;
+  }
+
+  li {
+    margin-bottom: 0.4em;
+  }
+
+  .subsections {
+    padding-left: 0.4em;
+  }
 }
