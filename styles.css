@@ -44,10 +44,6 @@ li {
   margin-bottom: 0.25em;
 }
 
-.subsections {
-  padding-left: 1em;
-}
-
 a:link,
 a:visited {
   color: blue;
@@ -181,9 +177,5 @@ span.thumb-trigger:focus-visible {
 
   li {
     margin-bottom: 0.4em;
-  }
-
-  .subsections {
-    padding-left: 0.4em;
   }
 }
